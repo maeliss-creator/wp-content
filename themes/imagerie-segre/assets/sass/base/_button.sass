@@ -1,0 +1,35 @@
+.btn
+  appearance: none
+  --webkit-appearance: none
+  --moz-webkit-appearance: none
+  border: none
+  background: unset
+  display: flex
+  align-items: center
+  justify-content: center
+  text-decoration: none
+  cursor: pointer
+  width: fit-content
+  padding: 12px 20px
+  border-radius: 24px
+  transition: .3s
+  &:hover, &:focus, &:active
+     transition: .3s
+  &--primary
+    background: $primary
+    color: $white
+    border: 1px solid $primary
+    &:hover, &:focus, &:active
+      background: transparent
+      color: $primary
+      border: 1px solid $primary
+  &--primary-outline
+      background: $white
+      color: $primary
+      border: 1px solid $primary
+      &:hover, &:focus, &:active
+        background: $primary
+        color: $white
+        border: 1px solid $primary
+
+  

@@ -1,0 +1,21 @@
+$primary: #522251
+$secondary: #ffd2db
+$accent: #D01281
+$dark: #747474
+$light: #E0D8C7
+$black: #000000
+$white: #FFFFFF
+$default: #023
+
+.bg-gradient-secondary
+    background: linear-gradient(121deg, #FFF 63.58%, #FFD2DB 161.58%)
+
+/* Gestion des class pour les background et couleur de textes.*/ 
+$all_colors: ("primary": $primary, "secondary": $secondary, "accent": $accent, "white": $white, "black": $black, "default": $default)
+
+@each $color_name, $color_var in $all_colors
+    .color-#{$color_name}
+        color: $color_var
+
+    .bg-#{$color_name}
+        background-color: $color_var !important

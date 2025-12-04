@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_9303_359" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<rect width="32" height="32" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_9303_359)">
+<rect x="5" y="11" width="22" height="18" fill="url(#paint0_linear_9303_359)"/>
+<rect x="4.75" y="5.75" width="22.5" height="22.5" rx="1.25" stroke="#522251" stroke-width="1.5"/>
+<mask id="path-4-inside-1_9303_359" fill="white">
+<rect x="7" y="2" width="4" height="4" rx="1"/>
+</mask>
+<rect x="7" y="2" width="4" height="4" rx="1" stroke="#522251" stroke-width="3" mask="url(#path-4-inside-1_9303_359)"/>
+<mask id="path-5-inside-2_9303_359" fill="white">
+<rect x="21" y="2" width="4" height="4" rx="1"/>
+</mask>
+<rect x="21" y="2" width="4" height="4" rx="1" stroke="#522251" stroke-width="3" mask="url(#path-5-inside-2_9303_359)"/>
+<line x1="4" y1="11.25" x2="28" y2="11.25" stroke="#522251" stroke-width="1.5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_9303_359" x1="16.092" y1="29.0921" x2="16.092" y2="3.17212" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD2DB" stop-opacity="0.04"/>
+<stop offset="1" stop-color="#FFD2DB"/>
+<stop offset="1" stop-color="#FFD2DB"/>
+</linearGradient>
+</defs>
+</svg>
