@@ -17,7 +17,7 @@
 	<!-- GOOGLE ANALYTICS + GOOGLE TAG MANAGER -->
 	<script>
 		function launchGoogleAnalytics(){
-			var code_g = 'G-XXXXXXXXXX';
+			var code_g = 'G-V2BW72L3D1';
 			var code_gtm = 'GTM-XXXXXXX';
 
 			if(code_g!='' && code_g!='G-XXXXXXXXXX'){
@@ -62,16 +62,18 @@
 <body <?php body_class(); ?>>
 	<header class="bg-secondary" role="banner">
 		<div class="container">
+			<?php $doctolib = get_field('acces_rapides_doctolib', '5'); ?>
+
 			<nav class="row" aria-label="Menu principal" role="navigation">
 				<div class="col-6 col-lg-3 position-relative">
-					<a href="#" title="Accueil" class="position-absolute top-0 start-0 z-4">
+					<a href="<?= get_home_url(); ?>" title="Accueil" class="position-absolute top-0 start-0 z-4">
 						<img src="<?= get_template_directory_uri(); ?>/assets/images/logo.svg" alt="Centre d'imagerie médicale de Segré" />
 					</a>
 				</div>
 				<div class="col-6 col-lg-9 d-flex align-items-center justify-content-end order-4 py-3">
 					<ul class="list-unstyled p-0 m-0 flex-column flex-md-row align-items-md-center gap-2 gap-md-5 px-5 px-md-0" id="menu">
 						<li class="d-md-none pt-5 mt-5 pb-2">
-							<a href="" class="btn btn--primary btn--rdv">
+							<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv">
 								<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
 								<span class="ms-2">Prendre rendez-vous</span>
 							</a>
@@ -119,7 +121,7 @@
 
 						</li>
 					</ul>
-					<a href="" class="btn btn--primary btn--rdv ms-5">
+					<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv ms-5">
 						<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
 						<span class="d-none d-md-block ms-2">Prendre rendez-vous</span>
 					</a>

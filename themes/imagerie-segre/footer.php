@@ -71,23 +71,24 @@
                     </ul>
 				</div>
 			</div>
+            <?php $acces = get_field('acces_rapides', '5'); if($acces): ?>
             <div class="row">
                 <div class="col-lg-9 offset-lg-3">
                     <ul class="list-unstyled d-flex flex-column flex-md-row justify-content-between">
                         <li>
-                            <a href="" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
+                            <a target="_block" href="<?= $acces['doctolib']['url']; ?>" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
                                 <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
                                 Prendre rendez-vous
                             </a>
                         </li>
                         <li>
-                            <a href="" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
+                            <a target="_blank" href="<?= $acces['dossier_patient']['url']; ?>" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
                                 <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier-neutral.svg" alt="" aria-hidden="true">
                                 Voir votre dossier patient
                             </a>
                         </li>
                         <li>
-                            <a href="" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
+                            <a target="_blank" href="<?= $acces['pro_sante']['url']; ?>" class="d-flex flex-row gap-2 align-items-center py-2 color-accent label">
                                 <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-pro-neutral.svg" alt="" aria-hidden="true">
                                 Professionnel de santé
                             </a>
@@ -95,11 +96,12 @@
                     </ul>
                 </div>
             </div>
+            <?php endif; ?>
             <hr class="bg-primary my-4">
             <div class="row">
                 <div class="col-12 d-flex flex-column flex-md-row gap-4">
-                    <a href="">Mentions légales</a>
-                    <a href="">Accessibilité</a>
+                    <a href="<?= get_permalink(75); ?>">Mentions légales</a>
+                    <a href="<?= get_permalink(); ?>">Accessibilité : audit en cours</a>
                 </div>
             </div>
 		</div>
@@ -110,18 +112,25 @@
 		AOS.init();
 		
 		/* AXEPTIO */
-		window.axeptioSettings = {
-			clientId: "XXXXX",
-			cookiesVersion: "XXXXX",
-		};
-
-		(function(d, s) {
-			var t = d.getElementsByTagName(s)[0],
-				e = d.createElement(s);
-			e.async = true;
-			e.src = "//static.axept.io/sdk.js";
-			t.parentNode.insertBefore(e, t);
-		})(document, "script");
+        window.axeptioSettings = {
+            clientId: "6964d9ae0921a4fc5d5c83dc",
+            cookiesVersion: "centre d'imagerie médicale de segré-fr",
+            googleConsentMode: {
+                default: {
+                analytics_storage: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied",
+                wait_for_update: 500
+                }
+            }
+        };
+        
+        (function(d, s) {
+            var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+            e.async = true; e.src = "//static.axept.io/sdk.js";
+            t.parentNode.insertBefore(e, t);
+        })(document, "script");
 		/* FIN AXEPTIO */
 	</script>
 	<?php /*

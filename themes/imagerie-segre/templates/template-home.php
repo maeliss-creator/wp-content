@@ -30,19 +30,19 @@ Template Name: Accueil
         <div class="container">
             <div class="row bg-gradient-secondary rounded rounded-5 py-4 py-md-5 quick-nav__items gx-5">
                 <?php if($quicknav['doctolib']): ?>
-                    <a href="<?= $quicknav['doctolib']['url']; ?>" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                    <a href="<?= $quicknav['doctolib']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
                         <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv.svg" alt="" aria-hidden="true">
                         <h2 class="heading heading--n4"><?= $quicknav['doctolib']['texte']; ?></h2>
                     </a>
                 <?php endif; ?>
                 <?php if($quicknav['dossier_patient']): ?>
-                <a href="<?= $quicknav['dossier_patient']['url']; ?>" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                <a href="<?= $quicknav['dossier_patient']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
                     <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier.svg" alt="" aria-hidden="true">
                     <h2 class="heading heading--n4"><?= $quicknav['dossier_patient']['texte']; ?></h2>
                 </a>
                 <?php endif; ?>
                 <?php if($quicknav['pro_sante']): ?>
-                    <a href="<?= $quicknav['pro_sante']['url']; ?>" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                    <a href="<?= $quicknav['pro_sante']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
                         <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-pro.svg" alt="" aria-hidden="true">
                         <h2 class="heading heading--n4"><?= $quicknav['pro_sante']['texte']; ?></h2>
                     </a>
@@ -68,7 +68,7 @@ Template Name: Accueil
                             <?php endif; ?>
                             <div class="examens__item" data-examen="examen-<?php echo $index + 1; ?>">
                                 <div class="d-flex flex-row gap-2 mb-3">
-                                    <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-radiodiagnostic.svg" alt="" aria-hidden="true">
+                                    <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-radiodiagnostic.svg" alt="" aria-hidden="true" loading="lazy">
                                     <h3 class="color-primary"><?= $examen['titre']; ?></h3>
                                 </div>
                                 <?= $examen['description']; ?>
@@ -190,7 +190,7 @@ if($services['titre'] || $services['sur-titre'] || $services['avantages']) : ?>
                     <div class="col-md-5 offset-md-1">
                         <?php foreach($services['avantages'] as $avantage): ?>
                             <h3 class="heading heading--n4 mb-3 mt-5 color-primary">
-                                <img class="me-1" height="32" width="32" src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-plus-accent.svg" alt="" aria-hidden="true" /> 
+                                <img class="me-1" height="32" width="32" src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-plus-accent.svg" alt="" aria-hidden="true" loading="lazy"/> 
                                 <?= $avantage['titre']; ?>
                             </h3>
                             <?= $avantage['texte']; ?>
