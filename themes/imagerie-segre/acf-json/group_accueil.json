@@ -136,6 +136,7 @@
                 "class": "",
                 "id": ""
             },
+            "layout": "block",
             "sub_fields": [
                 {
                     "key": "field_doctolib",
@@ -151,6 +152,7 @@
                         "class": "",
                         "id": ""
                     },
+                    "layout": "block",
                     "sub_fields": [
                         {
                             "key": "field_doctolib_url",
@@ -190,8 +192,7 @@
                             "placeholder": "",
                             "new_lines": "br"
                         }
-                    ],
-                    "layout": "block"
+                    ]
                 },
                 {
                     "key": "field_dossier_patient",
@@ -207,6 +208,7 @@
                         "class": "",
                         "id": ""
                     },
+                    "layout": "block",
                     "sub_fields": [
                         {
                             "key": "field_dossier_patient_url",
@@ -246,8 +248,7 @@
                             "placeholder": "",
                             "new_lines": "br"
                         }
-                    ],
-                    "layout": "block"
+                    ]
                 },
                 {
                     "key": "field_pro_sante",
@@ -305,8 +306,7 @@
                         }
                     ]
                 }
-            ],
-            "layout": "block"
+            ]
         },
         {
             "key": "field_690de4adf4e39",
@@ -340,6 +340,7 @@
                 "class": "",
                 "id": ""
             },
+            "layout": "block",
             "sub_fields": [
                 {
                     "key": "field_examens_sur_titre",
@@ -474,8 +475,7 @@
                         }
                     ]
                 }
-            ],
-            "layout": "block"
+            ]
         },
         {
             "key": "field_690de4bca78b1",
@@ -509,6 +509,7 @@
                 "class": "",
                 "id": ""
             },
+            "layout": "block",
             "sub_fields": [
                 {
                     "key": "field_informations_sur_titre",
@@ -557,21 +558,21 @@
                     "aria-label": "",
                     "type": "wysiwyg",
                     "instructions": "",
-                    "required": false,
-                    "conditional_logic": false,
+                    "required": 0,
+                    "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
                         "class": "",
                         "id": ""
                     },
-                    "toolbar": "basic",
-                    "tabs": "all",
-                    "media_upload": 1,
                     "default_value": "",
+                    "allow_in_bindings": 1,
+                    "tabs": "visual",
+                    "toolbar": "basic",
+                    "media_upload": 0,
                     "delay": 0
                 }
-            ],
-            "layout": "block"
+            ]
         },
         {
             "key": "field_690de4c7a78b2",
@@ -605,6 +606,7 @@
                 "class": "",
                 "id": ""
             },
+            "layout": "block",
             "sub_fields": [
                 {
                     "key": "field_centre_sur_titre",
@@ -653,17 +655,18 @@
                     "aria-label": "",
                     "type": "wysiwyg",
                     "instructions": "",
-                    "required": false,
-                    "conditional_logic": false,
+                    "required": 0,
+                    "conditional_logic": 0,
                     "wrapper": {
                         "width": "",
                         "class": "",
                         "id": ""
                     },
-                    "toolbar": "basic",
-                    "tabs": "all",
-                    "media_upload": 1,
                     "default_value": "",
+                    "allow_in_bindings": 1,
+                    "tabs": "visual",
+                    "toolbar": "basic",
+                    "media_upload": 0,
                     "delay": 0
                 },
                 {
@@ -680,6 +683,7 @@
                         "class": "",
                         "id": ""
                     },
+                    "layout": "block",
                     "sub_fields": [
                         {
                             "key": "field_equipements_titre",
@@ -786,11 +790,9 @@
                                 }
                             ]
                         }
-                    ],
-                    "layout": "block"
+                    ]
                 }
-            ],
-            "layout": "block"
+            ]
         },
         {
             "key": "field_690de4d0a78b3",
@@ -824,6 +826,7 @@
                 "class": "",
                 "id": ""
             },
+            "layout": "block",
             "sub_fields": [
                 {
                     "key": "field_services_sur_titre",
@@ -935,24 +938,24 @@
                             "aria-label": "",
                             "type": "wysiwyg",
                             "instructions": "",
-                            "required": false,
-                            "conditional_logic": false,
+                            "required": 0,
+                            "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
                                 "class": "",
                                 "id": ""
                             },
-                            "toolbar": "basic",
-                            "tabs": "all",
-                            "media_upload": 1,
                             "default_value": "",
+                            "allow_in_bindings": 1,
+                            "tabs": "visual",
+                            "toolbar": "basic",
+                            "media_upload": 0,
                             "delay": 0,
                             "parent_repeater": "field_services_avantages"
                         }
                     ]
                 }
-            ],
-            "layout": "block"
+            ]
         }
     ],
     "location": [
@@ -970,11 +973,16 @@
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": [
-        "excerpt"
+        "the_content",
+        "excerpt",
+        "discussion",
+        "comments",
+        "categories",
+        "tags"
     ],
     "active": true,
     "description": "Groupe ACF pour la page d'accueil (template-home.php)",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1762522407
+    "modified": 1768213245
 }

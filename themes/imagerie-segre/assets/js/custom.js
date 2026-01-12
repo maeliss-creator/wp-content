@@ -266,14 +266,14 @@ function isEmail(email) {
 }
 
 //On récupère tous les formulaires avec la class form_welko
-let allForms =[...document.querySelectorAll('.form_welko')];
+let allForms = [...document.querySelectorAll('.form_welko')];
 //On vérifie que le tableau existe et n'est pas vide
-if(allForms && allForms.length!=0) {
+if (allForms && allForms.length != 0) {
     allForms.forEach((form) => {
         let checkboxes = [...form.querySelectorAll('input[type=checkbox]')];
         checkboxes.forEach((checkbox) => {
             checkbox.addEventListener('click', (ev) => {
-                if(checkbox.hasAttribute('checked')) {
+                if (checkbox.hasAttribute('checked')) {
                     checkbox.removeAttribute('checked')
                 } else {
                     checkbox.setAttribute('checked', '')
@@ -297,42 +297,42 @@ function formError(item, errorMessage) {
 
 // Fonction de validation du formulaire
 function validate_form(form) {
-	let condition = false;
+    let condition = false;
     let errorMessage = '';
-	const current_form = form;
-	const inputs_required = [...current_form.querySelectorAll('[required]')];
+    const current_form = form;
+    const inputs_required = [...current_form.querySelectorAll('[required]')];
     // console.log(inputs_required);
-	if(inputs_required && inputs_required.length > 0){
+    if (inputs_required && inputs_required.length > 0) {
         inputs_required.forEach((item) => {
-            if(item.parentNode.classList.contains('error')) {
+            if (item.parentNode.classList.contains('error')) {
                 item.parentNode.classList.remove('error');
             }
-            if(item.value == '') {
+            if (item.value == '') {
                 errorMessage = 'Veuillez renseigner ce champs.';
                 formError(item, errorMessage);
                 condition = true;
-            } else if(item.type == 'email') {
-                if(!isEmail(item.value)) {
+            } else if (item.type == 'email') {
+                if (!isEmail(item.value)) {
                     errorMessage = 'Veuillez renseigner un email valide.';
                     formError(item, errorMessage);
                     condition = true;
                 }
-            } else if(item.type == 'checkbox') {
-                if(!item.checked) {
+            } else if (item.type == 'checkbox') {
+                if (!item.checked) {
                     errorMessage = 'Veuillez accepter nos conditions.'
                     formError(item, errorMessage);
                     condition = true;
                 }
             }
         });
-	}
+    }
 
-    if(condition) {
-        const topPosition= current_form.getBoundingClientRect().top + window.scrollY;
-		window.scrollTo({
-			top: topPosition - 200,
-			behavior: 'smooth'
-		});
+    if (condition) {
+        const topPosition = current_form.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+            top: topPosition - 200,
+            behavior: 'smooth'
+        });
     } else {
         onSubmit(form);
     }
@@ -342,12 +342,12 @@ function onSubmit(form) {
     let formData = new FormData(form);
     formData.append('action', 'formulaire');
     fetch(ajaxurl, {
-            method: 'POST',
-            body: (new URLSearchParams(formData)).toString(),
-            headers: {
-                'Content-type': 'application/x-www-form-urlencoded'
-            }
-        })
+        method: 'POST',
+        body: (new URLSearchParams(formData)).toString(),
+        headers: {
+            'Content-type': 'application/x-www-form-urlencoded'
+        }
+    })
         .then(function (response) {
             if (response.ok) {
                 response.text().then(function (response) {
@@ -360,3 +360,15 @@ function onSubmit(form) {
         })
 
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.getElementById('menu');
+    const btn_menu = document.getElementById('burger');
+
+    if (menu && btn_menu) {
+        btn_menu.addEventListener('click', function () {
+            menu.classList.toggle('opened');
+            slideToggle(menu);
+        });
+    }
+})

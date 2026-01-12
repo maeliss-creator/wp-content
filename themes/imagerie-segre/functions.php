@@ -34,6 +34,10 @@ function load_my_files()
 		wp_enqueue_script('swiper', get_stylesheet_directory_uri() . '/assets/js/swiper/swiper-bundle.min.js', array(), null, true);
 		wp_enqueue_script('fslightbox', get_stylesheet_directory_uri() . '/assets/js/fslightbox.js', array(), null, true);
 
+		wp_enqueue_script('gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js', array(), null, true);
+		wp_enqueue_script('gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js', array(), null, true);
+		wp_enqueue_script('animation', get_stylesheet_directory_uri() . '/assets/js/animation.js', array(), filemtime( get_template_directory(). '/assets/js/animation.js'), true);
+
 	}
 }
 add_action('init', 'load_my_files');

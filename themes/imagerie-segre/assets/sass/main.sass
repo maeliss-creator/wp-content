@@ -18,6 +18,8 @@ body
 	position: relative
 	word-wrap: break-word
 
+.z-4
+	z-index: 4
 
 .hero
 	height: 100vh
@@ -43,61 +45,234 @@ body
 		z-index: 1
 		transform: translateY(-50%)
 
+.container
+	@media screen and (max-width: $medium)
+		padding-left: 40px
+		padding-right: 40px
+
 .quick-nav
-	margin-top: -100px
+	margin-top: -200px
+	@media screen and (min-width: $medium)
+		margin-top: -100px
 	&__items
 		position: relative
 		&::before
 			content: ''
-			height: 70%
-			width: 1px
+			height: 1px
+			width: 70%
 			position: absolute
-			top: 15%
-			left: 33%
+			top: 35%
+			left: 10%
 			background-color: $primary
 			z-index: 1
+			@media screen and (min-width: $medium)
+				top: 15%
+				left: 33%
+				height: 70%
+				width: 1px
 		&::after
 			content: ''
-			height: 70%
-			width: 1px
+			height: 1px
+			width: 70%
 			position: absolute
-			top: 15%
-			left: 66%
+			top: 62%
+			left: 10%
 			background-color: $primary
 			z-index: 1
+			@media screen and (min-width: $medium)
+				top: 15%
+				left: 66%
+				height: 70%
+				width: 1px
 	&__item
 		img
 			width: 32px
 			height: 32px
 			aspect-ratio: 1/1
 			object-fit: contain
-			
 
 .examens
+	.row
+		position: relative
+		z-index: 1
+	&__list
+		display: flex
+		flex-direction: column
+		position: relative
+		z-index: 1
+		padding-top: 50px
+		padding-bottom: 50px
+		@media screen and (min-width: $medium)
+			gap: 70px
+			padding-top: 130px
+			padding-bottom: 130px
+	&__content
+		height: 100vh
+		overflow: hidden
+		padding-top: 130px
+		padding-bottom: 130px
+	&__item
+		@media screen and (min-width: $medium)
+			height: 40vh
+	&__images
+		height: 100%
+		display: none
+		@media screen and (min-width: $medium)
+			display: block
 	&__image
+		padding-right: 20px
+		padding-top: 20px
+		padding-bottom: 20px
+		background: url('../images/fond-image.png') no-repeat
+		background-position: right top
+		background-size: contain
+		@media screen and (min-width: $medium)
+			opacity: 0
+			visibility: hidden
+			position: absolute
+			transition: opacity 0.3s ease
+		&::before
+			content: url('../images/icon-plus-accent.svg')
+			top: -50px
+			right: -10px
+			position: absolute
+			z-index: -1
+			transform: scale(0.5)
+		&::after
+			content: url('../images/icon-plus-accent.svg')
+			bottom: -50px
+			left: -10px
+			position: absolute
+			z-index: -1
+			transform: scale(0.5)
 		img
 			aspect-ratio: 1/1
 			object-fit: cover
-			
+		@media screen and (min-width: $medium)
+			&.active
+				visibility: visible
+				opacity: 1
 
 .nous-trouver
 	background: linear-gradient(90deg, #522251 71.98%, rgba(82, 34, 81, 0.00) 131.26%)
 	position: relative
 	&::before
 		content: ''
-		background: url('../images/')
+		background: url('../images/half-circle-info.png') no-repeat
+		height: 50%
+		width: 50%
+		background-size: contain
+		background-position: right top
+		right: 0
+		bottom: -80px
+		position: absolute
+		@media screen and (min-width: $medium)
+			bottom: 0
+	img
+		aspect-ratio: 8/6
+		object-fit: cover
+		border-radius: 20px
+		position: relative
+		z-index: 1
 
+.notre-centre
+	position: relative
+	@media screen and (min-width: $medium)
+		&::before
+			content: ''
+			height: 40%
+			width: 40%
+			background: url('../images/gradient-circle.png') no-repeat
+			background-size: contain
+			background-position: left top
+			left: 0
+			top: 50px
+			position: absolute
+			z-index: -1
+	&__image
+		margin-bottom: 100px
+		position: relative
+		@media screen and (min-width: $medium)
+			margin-bottom: 150px
+		&::before
+			content: ""
+			height: 100%
+			width: 70%
+			background: url(../images/dot-circle.png) no-repeat
+			background-size: contain
+			background-position: right top
+			right: 0
+			bottom: 0
+			position: absolute
+			transform: translate(25%, 50%)
+			z-index: -1
+			@media screen and (min-width: $medium)
+				height: 70%
+				z-index: 0
+		img
+			aspect-ratio: 5 / 3
+	&__chiffres
+		width: 70%
+		gap: 40px
+		margin-left: auto
+		margin-top: -80px
+		position: relative
+		@media screen and (min-width: $medium)
+			transform: translateX(-25%)
+			gap: 80px
+			width: auto
+		& > div:first-child
+			position: relative
+			&::before
+				content: ''
+				width: 100%
+				height: 1px
+				position: absolute
+				left: 50%
+				transform: translateX(-50%)
+				bottom: -20px
+				background-color: $secondary
+				z-index: 1
+				@media screen and (min-width: $medium)
+					height: 60px
+					width: 1px
+					right: -40px
+					left: auto
+					top: 50%
+					transform: translateY(-50%)
+		& > div:last-child
+			position: relative
+			&::before
+				content: ''
+				height: 1px
+				width: 100%
+				position: absolute
+				left: 50%
+				transform: translateX(-50%)
+				top: -20px
+				background-color: $secondary
+				z-index: 1
+				@media screen and (min-width: $medium)
+					height: 60px
+					width: 1px
+					top: 50%
+					transform: translateY(-50%)
+					left: -40px
 
+.aspect-ratio-1x1
+	aspect-ratio: 1/1
+	object-fit: cover
 .nos-services
 	background: linear-gradient(0deg, rgba(255, 210, 219, 0.04) -0.51%, #FFD2DB 143.49%, #FFD2DB 143.49%)
 
-
 table
 	tbody
+		td
+			padding: 10px
 		tr:nth-child(even)
-			background-color: #F9F9F9
-		tr:nth-child(odd)
 			background-color: $white
+		tr:nth-child(odd)
+			background-color: #F9F9F9
 		tr:first-child
 			background-color: $primary
 			color: $white

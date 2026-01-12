@@ -1,0 +1,24 @@
+footer
+    position: relative
+    padding-left: 40px
+    padding-right: 40px
+    @media screen and (min-width: $medium)
+        padding-left: 0
+        padding-right: 0
+    &::before
+        content: url('../images/half-circle-footer.png')
+        position: absolute
+        bottom: -5px
+        left: 0
+    &::after
+        content: ''
+        position: absolute
+        height: 100%
+        width: 60%
+        background: url('../images/half-circle-footer.png') no-repeat
+        background-position: right top
+        top: 0
+        right: 0
+    .container
+        border-top-left-radius: 20px
+        border-top-right-radius: 20px
