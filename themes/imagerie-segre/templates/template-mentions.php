@@ -348,7 +348,9 @@ $hostTel = get_field('field_5d9736b8eedd7', 'option');
 						Ces types de cookies ne sont déposés sur vos terminaux qu’à condition que vous y consentiez, en continuant votre navigation sur le Site Internet ou l’application mobile de <a href="<?php echo $urlSite; ?>"><?php echo $urlSite; ?></a>.
 						À tout moment, l’Utilisateur peut néanmoins revenir sur son consentement à ce que <a href="<?php echo $urlSite; ?>"><?php echo $urlSite; ?></a> dépose ce type de cookies.
 					</p>
-
+					<p>
+						<?= do_shortcode('[matomo_opt_out]'); ?>
+					</p>
 					<h3>Article 9.2. BALISES (“TAGS”) INTERNET</h3>
 					<p>
 						<a href="<?php echo $urlSite; ?>"><?php echo $urlSite; ?></a> peut employer occasionnellement des balises Internet (également appelées « tags », ou balises d’action, GIF à un pixel, GIF transparents, GIF invisibles et
