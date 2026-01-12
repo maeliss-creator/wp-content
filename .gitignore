@@ -1,0 +1,48 @@
+# === WordPress wp-content exclusions ===
+
+# Fichiers de debug / logs
+debug.log
+
+# Fichiers de sécurité
+firewall.php
+
+# Dossiers de backup ou temporaires
+backups-dup-pro/
+upgrade/
+upgrade-temp-backup/
+wflogs/
+
+# Fichiers mu-plugins
+mu-plugins/wp-migrate-db-pro-compatibility.php
+mu-plugins/burst_rest_api_optimizer.php
+mu-plugins/mu-iwp-client.php
+
+# Cache
+advanced-cache.php
+advanced-headers-test.php
+advanced-headers.php
+wp-cache-config.php
+cache/
+autoptimize_44_handler.php
+et-cache/
+
+# Dossier des uploads (ne pas versionner les médias)
+uploads/
+
+# Fichiers ou dossiers génériques inutiles
+index.php
+languages/
+
+# Ignorer tous les fichiers .DS_Store quelque soit leur emplacement dans le projet
+**/.DS_Store
+__MACOSX
+.DS_Store
+
+# === Optionnel selon le projet ===
+# Si vous souhaitez ignorer tous les plugins sauf un en particulier
+/plugins/*
+# !/plugins/mon-plugin-personnel/
+
+# Si vous souhaitez ignorer tous les thèmes sauf un en particulier :
+# /themes/*
+# !/themes/mon-theme/
