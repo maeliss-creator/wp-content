@@ -8,7 +8,9 @@ Template Name: Accueil
 <?php $hero = get_field('hero'); ?>
 <?php if($hero['image'] || $hero['titre'] || $hero['introduction']) : if($hero['titre']) $titre = $hero['titre']; ?>
     <section class="hero position-relative">
-        <img class="z-n1 position-absolute top-0 start-0 h-100 w-100 object-fit-cover" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="">
+        <?php if($hero['image']): ?>
+            <?= wp_get_attachment_image( $hero['image'], 'original', false, ['class' => 'z-n1 position-absolute top-0 start-0 h-100 w-100 object-fit-cover'] ); ?>
+        <?php endif; ?>
         <div class="container h-100">
             <div class="row h-100 d-flex align-items-center">
                 <div class="col-12 col-lg-6 color-white">
@@ -74,7 +76,7 @@ Template Name: Accueil
                                 <?= $examen['description']; ?>
                             </div>
                             <div class="examens__image d-md-none mb-5 <?= ($index == 0) ? 'active' : ''; ?>" id="examen-<?php echo $index + 1; ?>">
-                                <img class="rounded rounded-4" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="" aria-hidden="true">
+                                <?= wp_get_attachment_image( $examen['image'], 'original', false, ['class' => 'rounded rounded-4'] ); ?>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -84,7 +86,7 @@ Template Name: Accueil
                         <div class="examens__images position-relative">
                             <?php foreach($examens['liste_examens'] as $index => $examen): ?>
                                 <div class="examens__image d-none d-md-block mb-5 <?= ($index == 0) ? 'active' : ''; ?>" id="examen-<?php echo $index + 1; ?>">
-                                    <img class="rounded rounded-4" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="" aria-hidden="true">
+                                    <?= wp_get_attachment_image( $examen['image'], 'original', false, ['class' => 'rounded rounded-4'] ); ?>
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -110,7 +112,7 @@ Template Name: Accueil
                     <?= $infos['contact']; ?>
                 </div>
                 <div class="col-lg-6">
-                    <img class="rounded-4" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="" aria-hidden="true">
+                    <?= wp_get_attachment_image( $infos['image'], 'original', false, ['class' => 'rounded-4'] ); ?>
                 </div>
             </div>
         </div>
@@ -134,13 +136,13 @@ Template Name: Accueil
                     <?= $centre['texte']; ?>
                 </div>
                 <div class="col-12 notre-centre__image">
-                    <img class="rounded-4 mt-5" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="" aria-hidden="true">
+                    <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'rounded-4 mt-5'] ); ?>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 order-2 order-md-1">
-                    <img class="rounded-4 aspect-ratio-1x1" src="<?= get_template_directory_uri(  ); ?>/assets/images/hero.jpg" alt="" aria-hidden="true">
-                    <?php $equipements = $centre['equipements']; if($equipements): ?>
+                    <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'rounded-4 aspect-ratio-1x1'] ); ?>
+                    <?php $equipements = get_field('equipements'); if($equipements): ?>
                         <div class="notre-centre__chiffres rounded-5 bg-primary color-white d-flex d-md-none flex-column justify-content-between px-5 py-3">
                             <?php foreach($equipements['chiffre_cles'] as $chiffre_cle): ?>
                                 <div class="d-flex flex-column justify-items-center">
@@ -151,7 +153,7 @@ Template Name: Accueil
                         </div>
                     <?php endif; ?>
                 </div>
-                <?php $equipements = $centre['equipements']; if($equipements): ?>
+                <?php $equipements = get_field('equipements'); if($equipements): ?>
                     <div class="col-md-5 position-relative order-1 order-md-2">
                         <div class="mb-md-5 py-5">
                             <h3 class="heading heading--n3 mb-4"><?= $equipements['titre']; ?></h3>
