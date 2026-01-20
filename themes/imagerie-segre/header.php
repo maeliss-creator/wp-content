@@ -63,21 +63,32 @@
 	<header class="bg-secondary" role="banner">
 		<div class="container">
 			<?php $doctolib = get_field('acces_rapides_doctolib', '5'); ?>
+			<?php $dossier_patient = get_field('acces_rapides_dossier_patient', '5'); ?>
 
 			<nav class="row" aria-label="Menu principal" role="navigation">
-				<div class="col-6 col-lg-3 position-relative">
+				<div class="col-6 col-md-2 position-relative">
 					<a href="<?= get_home_url(); ?>" title="Accueil" class="position-absolute top-0 start-0 z-4">
 						<img src="<?= get_template_directory_uri(); ?>/assets/images/logo.svg" alt="Centre d'imagerie médicale de Segré" />
 					</a>
 				</div>
-				<div class="col-6 col-lg-9 d-flex align-items-center justify-content-end order-4 py-3">
-					<ul class="list-unstyled p-0 m-0 flex-column flex-md-row align-items-md-center gap-2 gap-md-5 px-5 px-md-0" id="menu">
-						<li class="d-md-none pt-5 mt-5 pb-2">
-							<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv">
-								<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
-								<span class="ms-2">Prendre rendez-vous</span>
-							</a>
-						</li>
+				<div class="col-6 col-md-10 d-flex align-items-center justify-content-end order-4 py-3">
+					<ul class="list-unstyled p-0 m-0 flex-column flex-lg-row align-items-lg-center gap-3 gap-xxl-4 px-5 px-lg-0 pt-5 pt-lg-0" id="menu">
+						<?php if($dossier_patient['url']): ?>
+							<li class="d-md-none pt-5 pb-2">
+								<a target="_blank" href="<?= $dossier_patient['url']; ?>" class="btn btn--primary btn--rdv">
+									<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
+									<span class="ms-2">Voir son dossier patient</span>
+								</a>
+							</li>
+						<?php endif; ?>
+						<?php if($doctolib['url']): ?>
+							<li class="d-md-none pb-2">
+								<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv">
+									<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
+									<span class="ms-2">Prendre rendez-vous</span>
+								</a>
+							</li>
+						<?php endif; ?>
 						<li>
 							<a href="#examens" class="d-block fw-bold color-primary label py-2">Examens</a>
 						</li>
@@ -121,10 +132,18 @@
 
 						</li>
 					</ul>
-					<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv ms-5">
-						<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
-						<span class="d-none d-md-block ms-2">Prendre rendez-vous</span>
-					</a>
+					<?php if($dossier_patient['url']): ?>
+						<a target="_blank" href="<?= $dossier_patient['url']; ?>" class="btn btn--primary btn--rdv ms-4 d-none d-md-flex">
+							<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier-neutral.svg" alt="" aria-hidden="true">
+							<span class="d-none d-md-block ms-2">Voir son dossier patient</span>
+						</a>
+					<?php endif; ?>
+					<?php if($doctolib['url']): ?>
+						<a target="_blank" href="<?= $doctolib['url']; ?>" class="btn btn--primary btn--rdv ms-3">
+							<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
+							<span class="d-none d-md-block ms-2">Prendre RDV</span>
+						</a>
+					<?php endif; ?>
 					<button class="d-lg-none ms-2" id="burger" aria-label="Main Menu">
 						<svg width="50" height="50" viewBox="0 0 100 100">
 							<path class="line line1" d="M 20,29.000046 H 80.000231 C 80.000231,29.000046 94.498839,28.817352 94.532987,66.711331 94.543142,77.980673 90.966081,81.670246 85.259173,81.668997 79.552261,81.667751 75.000211,74.999942 75.000211,74.999942 L 25.000021,25.000058" />
