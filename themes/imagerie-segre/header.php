@@ -77,7 +77,7 @@
 							<li class="d-md-none pt-5 pb-2">
 								<a target="_blank" href="<?= $dossier_patient['url']; ?>" class="btn btn--primary btn--rdv">
 									<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv-neutral.svg" alt="" aria-hidden="true">
-									<span class="ms-2">Voir son dossier patient</span>
+									<span class="ms-2">Dossier patient</span>
 								</a>
 							</li>
 						<?php endif; ?>
@@ -135,7 +135,7 @@
 					<?php if($dossier_patient['url']): ?>
 						<a target="_blank" href="<?= $dossier_patient['url']; ?>" class="btn btn--primary btn--rdv ms-4 d-none d-md-flex">
 							<img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier-neutral.svg" alt="" aria-hidden="true">
-							<span class="d-none d-md-block ms-2">Voir son dossier patient</span>
+							<span class="d-none d-md-block ms-2">Dossier patient</span>
 						</a>
 					<?php endif; ?>
 					<?php if($doctolib['url']): ?>
