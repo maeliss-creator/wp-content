@@ -140,23 +140,22 @@ Template Name: Accueil
                 </div>
             </div>
             <?php if(isset($equipements['titre']) || $equipements['liste']):  ?>
-                <div class="row equipements">
+                <div class="row equipements justify-content-center">
                     <div class="col-12">
                         <h3 class="heading heading--n3 mb-4 text-center mb-5"><?= $equipements['titre']; ?></h3>
                     </div>
                     <?php if($equipements['liste']) : ?>
-                        <div class="col-12 position-relative px-mx-5">
+                        <div class="col-12 col-md-8 col-lg-7 position-relative px-md-5">
                             <div class="swiper-button-prev"></div>
                             <div class="swiper px-2" id="slider-equipements">
                                 <div class="swiper-wrapper">
                                     <?php foreach($equipements['liste'] as $equipement) : ?>
                                         <div class="swiper-slide">
-                                            <div class="d-flex flex-column flex-md-row gap-4 mb-4">
+                                            <div class="equipements__content d-flex flex-column align-items-center">
                                                 <?= wp_get_attachment_image( $equipement['image'], 'original', false, ['class' => 'equipements__image rounded-4'] ); ?>
-                                                <div class="mb-md-5">
-                                                    <h3 class="heading heading--n4 mb-4"><?= $equipement['titre']; ?></h3>
-                                                    <?= $equipement['texte']; ?>
-                                                </div>
+                                                <?php if($equipement['legende']) : ?>
+                                                    <p class="heading heading--n4 my-4"><?= $equipement['legende']; ?></p>
+                                                <?php endif; ?>
                                             </div>
                                         </div>
                                     <?php endforeach; ?>
