@@ -371,4 +371,17 @@ document.addEventListener('DOMContentLoaded', function () {
             slideToggle(menu);
         });
     }
+
+    const slider = document.getElementById('slider-equipements');
+    if (slider) {
+        new Swiper(slider, {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true,
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    }
 })

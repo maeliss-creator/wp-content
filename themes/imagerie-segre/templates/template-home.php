@@ -119,8 +119,8 @@ Template Name: Accueil
     </section>
 <?php endif; ?>
 
-<?php $centre = get_field('centre'); ?>
-<?php if($centre['titre'] || $centre['sur-titre'] || $centre['texte'] || $centre['equipements']): ?>
+<?php $centre = get_field('centre'); $equipements = get_field('equipements'); ?>
+<?php if($centre['titre'] || $centre['sur-titre'] || $centre['texte'] || $equipements['titre'] || $equipements['liste']): ?>
     <section class="notre-centre py-5 mt-4" id="notre-centre">
         <div class="container py-5">
             <div class="row">
@@ -139,37 +139,34 @@ Template Name: Accueil
                     <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'rounded-4 mt-5'] ); ?>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6 order-2 order-md-1">
-                    <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'rounded-4 aspect-ratio-1x1'] ); ?>
-                    <?php $equipements = get_field('equipements'); if($equipements): ?>
-                        <div class="notre-centre__chiffres rounded-5 bg-primary color-white d-flex d-md-none flex-column justify-content-between px-5 py-3">
-                            <?php foreach($equipements['chiffre_cles'] as $chiffre_cle): ?>
-                                <div class="d-flex flex-column justify-items-center">
-                                    <p class="mb-0 text-nowrap heading heading--n1 color-secondary"><?= $chiffre_cle['chiffre']; ?></p>
-                                    <p class="mb-0 text-nowrap legende color-secondary fw-light"><?= $chiffre_cle['texte']; ?></p>
+            <?php if(isset($equipements['titre']) || $equipements['liste']):  ?>
+                <div class="row equipements">
+                    <div class="col-12">
+                        <h3 class="heading heading--n3 mb-4 text-center mb-5"><?= $equipements['titre']; ?></h3>
+                    </div>
+                    <?php if($equipements['liste']) : ?>
+                        <div class="col-12 position-relative px-mx-5">
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper px-2" id="slider-equipements">
+                                <div class="swiper-wrapper">
+                                    <?php foreach($equipements['liste'] as $equipement) : ?>
+                                        <div class="swiper-slide">
+                                            <div class="d-flex flex-column flex-md-row gap-4 mb-4">
+                                                <?= wp_get_attachment_image( $equipement['image'], 'original', false, ['class' => 'equipements__image rounded-4'] ); ?>
+                                                <div class="mb-md-5">
+                                                    <h3 class="heading heading--n4 mb-4"><?= $equipement['titre']; ?></h3>
+                                                    <?= $equipement['texte']; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
                                 </div>
-                            <?php endforeach; ?>
+                            </div>
+                            <div class="swiper-button-next"></div>
                         </div>
                     <?php endif; ?>
                 </div>
-                <?php $equipements = get_field('equipements'); if($equipements): ?>
-                    <div class="col-md-5 position-relative order-1 order-md-2">
-                        <div class="mb-md-5 py-5">
-                            <h3 class="heading heading--n3 mb-4"><?= $equipements['titre']; ?></h3>
-                            <?= $equipements['texte']; ?>
-                        </div>
-                        <div class="d-none notre-centre__chiffres rounded-5 position-absolute start-0 bottom-0 mb-lg-5 bg-primary color-white d-md-flex flex-row justify-content-between px-5 py-3">
-                            <?php foreach($equipements['chiffre_cles'] as $chiffre_cle): ?>
-                                <div class="d-flex flex-column justify-items-center">
-                                    <p class="mb-0 text-nowrap heading heading--n1 color-secondary"><?= $chiffre_cle['chiffre']; ?></p>
-                                    <p class="mb-0 text-nowrap legende color-secondary fw-light"><?= $chiffre_cle['texte']; ?></p>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php endif; ?>
         </div>
     </section>
 <?php endif; ?>

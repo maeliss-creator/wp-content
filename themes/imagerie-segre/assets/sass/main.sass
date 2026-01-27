@@ -198,7 +198,7 @@ body
 			content: ""
 			height: 100%
 			width: 70%
-			background: url(../images/dot-circle.png) no-repeat
+			background: url('../images/dot-circle.png') no-repeat
 			background-size: contain
 			background-position: right top
 			right: 0
@@ -211,57 +211,37 @@ body
 				z-index: 0
 		img
 			aspect-ratio: 5 / 3
-	&__chiffres
-		width: 70%
-		gap: 40px
-		margin-left: auto
-		margin-top: -80px
-		position: relative
-		@media screen and (min-width: $medium)
-			transform: translateX(-25%)
-			gap: 80px
-			width: auto
-		& > div:first-child
-			position: relative
-			&::before
-				content: ''
-				width: 100%
-				height: 1px
-				position: absolute
-				left: 50%
-				transform: translateX(-50%)
-				bottom: -20px
-				background-color: $secondary
-				z-index: 1
-				@media screen and (min-width: $medium)
-					height: 60px
-					width: 1px
-					right: -40px
-					left: auto
-					top: 50%
-					transform: translateY(-50%)
-		& > div:last-child
-			position: relative
-			&::before
-				content: ''
-				height: 1px
-				width: 100%
-				position: absolute
-				left: 50%
-				transform: translateX(-50%)
-				top: -20px
-				background-color: $secondary
-				z-index: 1
-				@media screen and (min-width: $medium)
-					height: 60px
-					width: 1px
-					top: 50%
-					transform: translateY(-50%)
-					left: -40px
 
-.aspect-ratio-1x1
-	aspect-ratio: 1/1
-	object-fit: cover
+.equipements
+	.swiper-button-next, .swiper-button-prev
+		color: $white
+		background-color: $primary
+		width: 30px
+		height: 30px
+		border-radius: 50%
+		top: 15%
+		@media screen and (min-width: $medium)
+			top: 50%
+			width: 40px
+			height: 40px
+	.swiper-button-next::after, .swiper-button-prev::after
+		font-size: 14px
+		font-weight: bold
+		@media screen and (min-width: $medium)
+			font-size: 20px
+	.swiper-button-prev
+		left: 0
+		transform: translateY(-50%) translateX(-50%)
+	.swiper-button-next
+		right: 0
+		transform: translateY(-50%) translateX(50%)
+	&__image
+		aspect-ratio: 1.5/1
+		object-fit: cover
+		width: 100%
+		@media screen and (min-width: $medium)
+			width: 50%
+
 .nos-services
 	background: linear-gradient(0deg, rgba(255, 210, 219, 0.04) -0.51%, #FFD2DB 143.49%, #FFD2DB 143.49%)
 
