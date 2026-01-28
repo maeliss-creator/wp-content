@@ -35,13 +35,13 @@
                     <p class="fw-bold color-primary label">Infos pratiques</p>
                     <ul class="list-unstyled">
                         <li>
-                            <a href="" class="d-block py-2">Nous trouver</a>
+                            <a href="#nous-trouver" class="d-block py-2">Nous trouver</a>
                         </li>
                         <li>
-                            <a href="" class="d-block py-2">Notre centre</a>
+                            <a href="#notre-centre" class="d-block py-2">Notre centre</a>
                         </li>
                         <li>
-                            <a href="" class="d-block py-2">Nos services</a>
+                            <a href="#nos-tarifs" class="d-block py-2">Nos tarifs</a>
                         </li>
                     </ul>
 				</div>
@@ -73,6 +73,7 @@
             <hr class="bg-primary my-4">
             <div class="row">
                 <div class="col-12 d-flex flex-column flex-md-row gap-4">
+                    <p>Crédits photos : Objectif pro</p>
                     <a href="<?= get_permalink(75); ?>">Mentions légales</a>
                     <a href="<?= get_permalink(); ?>">Accessibilité : audit en cours</a>
                 </div>

@@ -51,9 +51,7 @@ body
 		padding-right: 40px
 
 .quick-nav
-	margin-top: -200px
-	@media screen and (min-width: $medium)
-		margin-top: -100px
+	margin-top: -35vh
 	&__items
 		position: relative
 		&::before
@@ -106,6 +104,9 @@ body
 			gap: 70px
 			padding-top: 130px
 			padding-bottom: 130px
+			div:last-child
+				.examens__item
+					height: 60vh !important
 	&__content
 		height: 100vh
 		overflow: hidden
@@ -190,27 +191,29 @@ body
 			position: absolute
 			z-index: -1
 	&__image
-		margin-bottom: 100px
-		position: relative
-		@media screen and (min-width: $medium)
-			margin-bottom: 150px
-		&::before
-			content: ""
-			height: 100%
-			width: 70%
-			background: url('../images/dot-circle.png') no-repeat
-			background-size: contain
-			background-position: right top
-			right: 0
-			bottom: 0
-			position: absolute
-			transform: translate(25%, 50%)
-			z-index: -1
-			@media screen and (min-width: $medium)
-				height: 70%
-				z-index: 0
 		img
-			aspect-ratio: 5 / 3
+			aspect-ratio: 1.5/1
+			object-fit: cover
+			object-position: top center
+			@media screen and (min-width: $medium)
+				aspect-ratio: 1/1.5
+		&--deco
+			position: relative
+			&::before
+				content: ""
+				height: 100%
+				width: 70%
+				background: url('../images/dot-circle.png') no-repeat
+				background-size: contain
+				background-position: right top
+				right: 0
+				bottom: 0
+				position: absolute
+				transform: translate(25%, 50%)
+				z-index: -1
+				@media screen and (min-width: $medium)
+					height: 70%
+					z-index: 0
 
 .equipements
 	.swiper-button-next, .swiper-button-prev

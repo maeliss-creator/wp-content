@@ -99,7 +99,7 @@
 							<a href="#notre-centre" class="d-block fw-bold color-primary label py-2">Notre centre</a>
 						</li>
 						<li>
-							<a href="#nos-services" class="d-block fw-bold color-primary label py-2">Nos services</a>
+							<a href="#nos-tarifs" class="d-block fw-bold color-primary label py-2">Nos tarifs</a>
 						</li>
 						<li class="d-md-none">
 							<p class="d-block fw-bold color-primary label py-2">Contact</p>

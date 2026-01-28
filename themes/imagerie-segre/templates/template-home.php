@@ -13,7 +13,7 @@ Template Name: Accueil
         <?php endif; ?>
         <div class="container h-100">
             <div class="row h-100 d-flex align-items-center">
-                <div class="col-12 col-lg-6 color-white">
+                <div class="col-12 col-lg-6 color-white mb-5">
                     <?php if(isset($titre)) : ?>
                         <h1 class="heading heading--n1 mb-5">
                             <?= $titre; ?>
@@ -23,34 +23,33 @@ Template Name: Accueil
                 </div>
             </div>
         </div>
-    </section>
-<?php endif; ?>
-
-<?php $quicknav = get_field('acces_rapides'); ?>
-<?php if($quicknav || $quicknav['doctolib']['url'] || $quicknav['dossier_patient']['url'] || $quicknav['pro_sante']['url']) : ?>
-    <section class="quick-nav position-relative z-2 pt-md-5">
-        <div class="container">
-            <div class="row bg-gradient-secondary rounded rounded-5 py-4 py-md-5 quick-nav__items gx-5">
-                <?php if($quicknav['doctolib']): ?>
-                    <a href="<?= $quicknav['doctolib']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
-                        <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv.svg" alt="" aria-hidden="true">
-                        <h2 class="heading heading--n4"><?= $quicknav['doctolib']['texte']; ?></h2>
-                    </a>
-                <?php endif; ?>
-                <?php if($quicknav['dossier_patient']): ?>
-                <a href="<?= $quicknav['dossier_patient']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
-                    <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier.svg" alt="" aria-hidden="true">
-                    <h2 class="heading heading--n4"><?= $quicknav['dossier_patient']['texte']; ?></h2>
-                </a>
-                <?php endif; ?>
-                <?php if($quicknav['pro_sante']): ?>
-                    <a href="<?= $quicknav['pro_sante']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
-                        <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-pro.svg" alt="" aria-hidden="true">
-                        <h2 class="heading heading--n4"><?= $quicknav['pro_sante']['texte']; ?></h2>
-                    </a>
-                <?php endif; ?>
-            </div>
-        </div>
+        <?php $quicknav = get_field('acces_rapides'); ?>
+        <?php if($quicknav || $quicknav['doctolib']['url'] || $quicknav['dossier_patient']['url'] || $quicknav['pro_sante']['url']) : ?>
+            <section class="quick-nav position-relative z-2 pt-md-5">
+                <div class="container">
+                    <div class="row bg-gradient-secondary rounded rounded-5 py-4 py-md-5 quick-nav__items gx-5">
+                        <?php if($quicknav['doctolib']): ?>
+                            <a href="<?= $quicknav['doctolib']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                                <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-rdv.svg" alt="" aria-hidden="true">
+                                <h2 class="heading heading--n4"><?= $quicknav['doctolib']['texte']; ?></h2>
+                            </a>
+                        <?php endif; ?>
+                        <?php if($quicknav['dossier_patient']): ?>
+                        <a href="<?= $quicknav['dossier_patient']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                            <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-dossier.svg" alt="" aria-hidden="true">
+                            <h2 class="heading heading--n4"><?= $quicknav['dossier_patient']['texte']; ?></h2>
+                        </a>
+                        <?php endif; ?>
+                        <?php if($quicknav['pro_sante']): ?>
+                            <a href="<?= $quicknav['pro_sante']['url']; ?>" target="_blank" class="col-12 col-md-4 py-3 py-md-0 px-4 px-md-5 quick-nav__item d-flex flex-row flex-md-column gap-4 color-primary">
+                                <img src="<?= get_template_directory_uri(  ); ?>/assets/images/icon-pro.svg" alt="" aria-hidden="true">
+                                <h2 class="heading heading--n4"><?= $quicknav['pro_sante']['texte']; ?></h2>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </section>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 
@@ -133,10 +132,22 @@ Template Name: Accueil
                             <?= $centre['titre']; ?>
                         </h2>
                     <?php endif; ?>
+                </div>
+            </div>
+            <div class="row align-items-start justify-content-center py-5">
+                <div class="col-12 col-md-6">
                     <?= $centre['texte']; ?>
                 </div>
-                <div class="col-12 notre-centre__image">
-                    <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'rounded-4 mt-5'] ); ?>
+                <div class="col-12 col-md-4 notre-centre__image notre-centre__image--deco">
+                    <?= wp_get_attachment_image( $centre['image'], 'original', false, ['class' => 'mt-5 mt-md-0 rounded-4'] ); ?>
+                </div>
+            </div>
+            <div class="row align-items-start justify-content-center my-5">
+                <div class="col-12 col-md-4 notre-centre__image order-2 order-md-1">
+                    <?= wp_get_attachment_image( $centre['image_left'], 'original', false, ['class' => 'mt-5 mt-md-0 rounded-4'] ); ?>
+                </div>
+                <div class="col-12 col-md-6 order-1 order-md-2">
+                    <?= $centre['texte_right']; ?>
                 </div>
             </div>
             <?php if(isset($equipements['titre']) || $equipements['liste']):  ?>
@@ -172,7 +183,7 @@ Template Name: Accueil
 
 <?php $services = get_field('nos-services'); 
 if($services['titre'] || $services['sur-titre'] || $services['avantages']) : ?>
-    <section class="nos-services py-md-5" id="nos-services">
+    <section class="nos-services py-md-5" id="nos-tarifs">
         <div class="container py-5">
             <div class="row">
                 <div class="col-md-6">
