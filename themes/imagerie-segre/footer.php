@@ -41,7 +41,7 @@
                             <a href="#notre-centre" class="d-block py-2">Notre centre</a>
                         </li>
                         <li>
-                            <a href="#nos-tarifs" class="d-block py-2">Nos tarifs</a>
+                            <a href="#tarifs" class="d-block py-2">Tarifs</a>
                         </li>
                     </ul>
 				</div>
